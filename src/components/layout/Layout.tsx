@@ -5,6 +5,7 @@ import {
   Receipt,
   PieChart,
   ShieldAlert,
+  Target,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -27,6 +28,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       icon: <Receipt size={20} />,
     },
     { name: "Budget", path: "/budget", icon: <PieChart size={20} /> },
+    { name: "Goals", path: "/goals", icon: <Target size={20} /> },
   ];
 
   // Agar user Admin hai, toh usko Admin Panel ka link bhi dikhao

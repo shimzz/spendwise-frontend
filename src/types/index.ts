@@ -16,3 +16,10 @@ export interface Transaction {
   date: string;
   createdAt?: string;
 }
+export interface Goal {
+  _id: string;
+  title: string;
+  targetAmount: number;
+  currentAmount: number;
+  targetDate: string;
+}

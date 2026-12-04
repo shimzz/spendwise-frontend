@@ -12,6 +12,7 @@ import AdminUsers from "@/pages/admin/AdminUsers";
 import Profile from "@/pages/Profile";
 import Settings from "@/pages/Settings"; // <-- 'S' capital hona chahiye
 import AdminSettings from "@/pages/admin/AdminSetting";
+import Goals from "@/pages/Goals";
 
 export default function AppRoutes() {
   return (
@@ -28,6 +29,7 @@ export default function AppRoutes() {
         <Route path="/budget" element={<Budget />} />
         <Route path="/profile" element={<Profile />} />{" "}
         <Route path="/settings" element={<Settings />} />
+        <Route path="/goals" element={<Goals />} />
       </Route>
 
       {/* Admin only */}
