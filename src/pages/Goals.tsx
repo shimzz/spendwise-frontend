@@ -11,12 +11,10 @@ import type { Goal } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Progress } from "@/components/ui/progress";
 import { Target, Plus, Trash2, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 
-// Saare Dialog Components import karein
 import {
   Dialog,
   DialogContent,
@@ -118,7 +116,7 @@ export default function Goals() {
             </p>
           </div>
 
-          {/* Create Goal Dialog - Yahan Button ko direct Trigger banaya hai */}
+          {/* Create Goal Dialog */}
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger className="bg-[#5C4EE5] hover:bg-[#4b3ec4] text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors cursor-pointer text-sm">
               <Plus size={18} /> Create Goal
@@ -242,8 +240,16 @@ export default function Goals() {
                     </div>
                   </div>
 
+                  {/* Custom Progress Bar Yahan Add Kiya Hai */}
                   <div className="space-y-2 mb-4">
-                    <Progress value={progress} className="h-3" />
+                    <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          isCompleted ? "bg-emerald-500" : "bg-[#5C4EE5]"
+                        }`}
+                        style={{ width: `${progress}%` }}
+                      ></div>
+                    </div>
                     <div className="flex justify-between text-sm font-medium">
                       <span
                         className={
